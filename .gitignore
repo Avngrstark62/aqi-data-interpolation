@@ -1,0 +1,6 @@
+aqi-data/*
+data/*
+merged_aqi_data.csv
+real_time_aqi_data_india.csv
+venv/*
+__pycache__/
