@@ -56,6 +56,9 @@ def process_aqi(csv_path, aqi_source='real_time_aqi_data_india.csv', output_dir=
     latitude = station_data['latitude']
     longitude = station_data['longitude']
     
+    df['Timestamp'] = pd.to_datetime(df['Timestamp'])
+    df = df[(df['Timestamp'] >= '2024-01-01') & (df['Timestamp'] <= '2024-04-30')]
+    
     result = df[['Timestamp', 'PM2.5 (µg/m³)']].copy()
     result['latitude'] = latitude
     result['longitude'] = longitude
